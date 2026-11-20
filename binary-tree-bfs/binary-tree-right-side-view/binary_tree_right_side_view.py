@@ -1,4 +1,6 @@
 # https://leetcode.com/problems/binary-tree-right-side-view/?envType=study-plan-v2&envId=top-interview-150
+# Time complexity: O(N) where N is the number of nodes in the tree
+# Space complexity: O(W) where W is the width of the tree
 
 from collections import deque
 
@@ -11,18 +13,13 @@ from collections import deque
 class Solution:
     def rightSideView(self, root: TreeNode | None) -> list[int]:
         return self.levelOrderTraversal(root)
-    # so idea is get a bunch of levels together and pick the rightmost element in each level
-
 
     def levelOrderTraversal(self, root: TreeNode):
 
+        if(root == None): return []
         outputArr: list[int] = []
         tempQueue = deque()
         tempQueue.append(root)
-        index = 0
-        if(root == None): return []
-        num = root.val
-        outputArr.append(num)
 
         while(len(tempQueue) > 0):
 
@@ -35,14 +32,11 @@ class Solution:
                 if curr.left: 
                     left = curr.left
                     tempQueue.append(left)
-                    num = left.val
                 if curr.right:
                     right = curr.right
                     tempQueue.append(right)
-                    num = right.val 
 
                 currLevelSize = currLevelSize - 1
-                if currLevelSize == 0: outputArr.append(num)
+                if currLevelSize == 0: outputArr.append(curr.val)
 
-        
         return outputArr
