@@ -5,8 +5,7 @@ class WordDictionary {
 
     private Node root;
     private class Node {
-
-        HashMap<Character, Node> children = new HashMap<>();
+        Node[] children = new Node[26];
         boolean wordEnd = false;
     }
 
@@ -19,11 +18,11 @@ class WordDictionary {
         Node currentNode = root;
 
         for(char letter: word.toCharArray()) {
-            if(currentNode.children.keySet().contains(letter)) {
-                currentNode = currentNode.children.get(letter);
+            if(currentNode.children[letter-'a']!=null) {
+                currentNode = currentNode.children[letter-'a'];
             } else {
                 Node newNode = new Node();
-                currentNode.children.put(letter, newNode);
+                currentNode.children[letter-'a']=newNode;
                 currentNode = newNode;
             }
         }
@@ -39,22 +38,21 @@ class WordDictionary {
         
         int len = word.length();
         // Base case
+        if(node == null) return false;
         if(depth >= len) return false;
 
         char letter = word.charAt(depth);
-        // IO.println("current letter I'm looking at: " + letter);
         depth = depth + 1;
         boolean returnVal = false;
 
         if(letter == '.') {
-            for(Node childNode: node.children.values()) {
+            for(Node childNode: node.children) {
 
-                if(depth == len && childNode.wordEnd) { return true;}
-
+                if(depth == len && childNode!=null && childNode.wordEnd) { return true;}
                 if(dfs(word, depth, childNode)) { return true;}
             }
-        } else if(node.children.keySet().contains(letter)) {
-            Node childNode = node.children.get(letter);
+        } else if (node.children[letter-'a'] != null) {
+            Node childNode = node.children[letter - 'a'];
             if(depth == len && childNode.wordEnd) { return true;}
             returnVal = dfs(word, depth, childNode);
         }
