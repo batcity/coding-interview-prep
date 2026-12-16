@@ -1,5 +1,6 @@
 // https://leetcode.com/problems/design-add-and-search-words-data-structure/?envType=study-plan-v2&envId=top-interview-150
-// TODO: optimize this
+// Time complexity: O(26 ^ L) worst-case search (up to 26 choices per '.' across a word of length L; O(L) with no dots)
+// Space complexity: O(L) recursion stack per search call (where L is the number of letters in the input word)
 
 class WordDictionary {
 
@@ -17,12 +18,14 @@ class WordDictionary {
 
         Node currentNode = root;
 
-        for(char letter: word.toCharArray()) {
-            if(currentNode.children[letter-'a']!=null) {
-                currentNode = currentNode.children[letter-'a'];
+        for(int i=0;i<word.length();i++) {
+
+            int idx = word.charAt(i) -'a';
+            if(currentNode.children[idx]!=null) {
+                currentNode = currentNode.children[idx];
             } else {
                 Node newNode = new Node();
-                currentNode.children[letter-'a']=newNode;
+                currentNode.children[idx]=newNode;
                 currentNode = newNode;
             }
         }
