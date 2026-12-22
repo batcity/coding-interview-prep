@@ -1,5 +1,7 @@
 # https://leetcode.com/problems/validate-binary-search-tree/?envType=study-plan-v2&envId=top-interview-150
 
+## TODO: use range-bound recursion to optimize this, perhaps look at your java solution as well
+
 # Definition for a binary tree node.
 # class TreeNode:
 #     def __init__(self, val=0, left=None, right=None):
@@ -13,12 +15,16 @@ class Solution:
         
         outputArr = []
         self.inOrderTraversal(root, outputArr)
-        # print(outputArr)
 
-        # for num in outputArr:
+        prev = -2 ** 32
+        curr = 0
 
+        for num in outputArr:
+            curr = num
+            if prev >= curr: return False
+            prev = curr
 
-        return False
+        return True
 
     def inOrderTraversal(self, root: TreeNode, outputArr):
 
